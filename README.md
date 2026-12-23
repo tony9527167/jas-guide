@@ -15,13 +15,13 @@ This project documents:
 
 Unlike most guides, this archive focuses on **how the engine actually works**, not walkthroughs.
 
-Live site: <https://jas-guide.pages.dev>
+Live site: <https://tony9527167.github.io/jas-guide/>
 
 ## Use MkDocs build a static site
 
 Build requirement:
 
-- Python [3.8.10](https://www.python.org/downloads/release/python-3810/)
+- Python 3.12 (used by CI)
 
 Preview: `mkdocs serve`
 
@@ -31,10 +31,13 @@ Build:
 - `pip install -r requirements.txt`
 - `mkdocs build`
 
-Deploy it on cloudflare
+## Deploy to GitHub Pages
 
-- build command: `mkdocs build`
-- Build output directory: `site`
-- add a custom environment `PYTHON_VERSION=3.8`
+In the repository's **Settings → Pages → Build and deployment**, set **Source**
+to **GitHub Actions**.
 
-ref: <https://developers.cloudflare.com/pages/framework-guides/deploy-an-mkdocs-site/>
+The workflow in `.github/workflows/pages.yml` builds pull requests and deploys
+pushes to `master`. You can also run it manually from the **Actions** tab on
+`master`. It installs `requirements.txt`, builds the site with MkDocs, and
+publishes the `site` directory using the built-in `GITHUB_TOKEN`; no custom
+deployment secret is needed.

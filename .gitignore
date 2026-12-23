@@ -20,3 +20,4 @@ dev.*.*
 
 # MkDocs documentation
 site*/
+__pycache__/

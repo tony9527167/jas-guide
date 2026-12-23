@@ -1,6 +1,8 @@
 site_name: Tony's Jagged Alliance Series Systems & Tactics Guide
-site_url: https://jas-guide.pages.dev
+site_url: https://tony9527167.github.io/jas-guide/
 site_author: tony9527167
+hooks:
+  - hooks/pages.py
 copyright: Copyright &copy; 1999-present
 
 nav:
